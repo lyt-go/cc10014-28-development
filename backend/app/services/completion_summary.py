@@ -18,7 +18,8 @@ class CompletionSummaryService(BaseModuleService):
     NEGATIVE_ACTIONS = []
 
     def cross_module_verify(
-        self, entry_id: int, action: str, entry: dict[str, Any]
+        self, entry_id: int, action: str, entry: dict[str, Any],
+        payload: dict[str, Any] | None = None,
     ) -> tuple[bool, str]:
         if action == "提交报告":
             # 1. 所有工序必须完成
@@ -50,7 +51,8 @@ class CompletionSummaryService(BaseModuleService):
         return True, ""
 
     def cross_module_effect(
-        self, entry_id: int, action: str, entry: dict[str, Any]
+        self, entry_id: int, action: str, entry: dict[str, Any],
+        payload: dict[str, Any] | None = None,
     ) -> list[dict]:
         effects = []
         if action == "执行备案":

@@ -39,7 +39,7 @@ def list_entries(
     }
     items, total = service.list_entries(
         filters=filters, keyword=keyword, status=status, page=page, size=size)
-    return PageResult(items=items, total=total, page=page, size=size)
+    return PageResult(items=[service.view_entry(item) for item in items], total=total, page=page, size=size)
 
 
 @router.get("/{module}/export")
@@ -87,16 +87,23 @@ def get_entry(module: str, entry_id: int) -> dict[str, Any]:
 def create_entry(module: str, payload: EntryPayload) -> ActionResult:
     service = require_service(module)
     entry, missing = service.create_entry(payload.values)
-    if missing:
-        return ActionResult(ok=False, message=f"缺少必填字段：{'、'.join(missing)}")
-    return ActionResult(ok=True, message=f"{service.ENTITY}已登记", entry=entry)
+    if entry is None:
+        # 领域预校验会返回一句可读原因（如越权、凭据失效），全部给客户端看
+        return ActionResult(ok=False, message=missing[0] if missing else f"{service.ENTITY}登记失败")
+    return ActionResult(
+        ok=True, message=f"{service.ENTITY}已登记", entry=service.view_entry(entry))
 
 
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
-    return ActionResult(ok=entry is not None, message=message, entry=entry)
+    params = dict(payload.params or {})
+    if payload.remark:
+        params.setdefault("remark", payload.remark)
+    entry, message = service.run_action(entry_id, payload.action.strip(), params)
+    return ActionResult(
+        ok=entry is not None, message=message,
+        entry=None if entry is None else service.view_entry(entry))
 
 
 # ── 跨模块联动查询 API ──

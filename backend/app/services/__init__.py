@@ -20,6 +20,9 @@ from app.services.safety_briefing import SafetyBriefingService
 from app.services.construction_schedule import ConstructionScheduleService
 from app.services.change_order import ChangeOrderService
 from app.services.completion_summary import CompletionSummaryService
+from app.services.reinspection_delegation import ReinspectionDelegationService
+from app.services.recheck_credential import RecheckCredentialService
+from app.services.recheck_attempt import RecheckAttemptService
 
 SERVICES: dict[str, BaseModuleService] = {
     "building_survey": BuildingSurveyService(),
@@ -40,6 +43,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "construction_schedule": ConstructionScheduleService(),
     "change_order": ChangeOrderService(),
     "completion_summary": CompletionSummaryService(),
+    "reinspection_delegation": ReinspectionDelegationService(),
+    "recheck_credential": RecheckCredentialService(),
+    "recheck_attempt": RecheckAttemptService(),
 }
 
 

@@ -11,7 +11,7 @@
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
-│   ├── src/data/modules.ts              18个业务模块配置
+│   ├── src/data/modules.ts              21个业务模块配置
 │   ├── src/api/              统一请求封装
 │   └── vite.config.ts        dev server 配置（open: false）
 ├── backend/                  FastAPI（Python） 后端
@@ -56,6 +56,9 @@ npm run dev
 | 工匠分配 | `craftsman_assign` | 工匠分配单 | 工匠姓名、技艺类别、资质等级 |
 | 工序编排 | `work_sequence` | 工序卡 | 工序名称、前置工序、所需工匠 |
 | 质量检查 | `quality_inspect` | 检查记录 | 检查工序、检查项目、技术标准 |
+| 复检委托 | `reinspection_delegation` | 复检委托 | 委托监理、受托人、检查工序、缺陷项目 |
+| 复检凭据 | `recheck_credential` | 复检凭据 | 凭据编号、委托ID、检查工序、有效期 |
+| 复检记录 | `recheck_attempt` | 复检记录 | 凭据编号、复检缺陷、复检结论、核实结论 |
 | 历史图纸 | `historical_drawing` | 历史图纸 | 图纸编号、绘制年代、绘制内容 |
 | 构件登记 | `component_registry` | 构件档案 | 构件名称、所属建筑、材质类型 |
 | 环境监测 | `env_monitor` | 监测数据 | 监测位置、温度读数、湿度读数 |

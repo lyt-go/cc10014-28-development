@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 动作参数：如复检凭据、缺陷项目、核实结论等，由领域服务读取。
+    params: dict[str, Any] = Field(default_factory=dict)

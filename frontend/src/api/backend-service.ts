@@ -1,4 +1,4 @@
-import { request } from './client'
+import { request, fetchJson } from './client'
 import { moduleMeta } from '@/data/modules'
 import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
 
@@ -29,10 +29,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  params: Record<string, string> = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, params }),
   })
   return await response.json()
 }
@@ -66,6 +67,34 @@ export type DependentStatus = {
   entry: Record<string, unknown>
   upstream: { module: string; id: number; name: string; status: string }[]
   downstream: { module: string; id: number; name: string; status: string }[]
+}
+
+/** 验收签署证据追溯：采用哪次复检、凭据、结论、签署人。 */
+export type AcceptanceEvidence = {
+  验收工序: string
+  签署复检凭据: string
+  签署复检结论: string
+  签署复检人: string
+  签署复检时间: string
+  签署复检记录: string
+  复检记录: {
+    复检记录: number
+    复检凭据: string
+    复检结论: string
+    缺陷项目?: string
+    复检状态: string
+    冲突: boolean
+    冲突原因: string
+    核实结论: string
+  }[]
+}
+
+export async function fetchAcceptanceEvidence(entryId: number): Promise<AcceptanceEvidence> {
+  const row = await fetchJson<Record<string, unknown> & { 签署证据?: AcceptanceEvidence }>(
+    `/api/acceptance_record/${entryId}`,
+  )
+  const evidence = (row.签署证据 ?? {}) as AcceptanceEvidence
+  return { ...evidence, 复检记录: evidence.复检记录 ?? [] }
 }
 
 export async function fetchDependentStatus(

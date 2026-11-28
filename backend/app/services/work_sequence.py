@@ -18,7 +18,8 @@ class WorkSequenceService(BaseModuleService):
     NEGATIVE_ACTIONS = []
 
     def cross_module_verify(
-        self, entry_id: int, action: str, entry: dict[str, Any]
+        self, entry_id: int, action: str, entry: dict[str, Any],
+        payload: dict[str, Any] | None = None,
     ) -> tuple[bool, str]:
         if action == "发布工序":
             # 1. 检查前置工序是否已完成
@@ -56,7 +57,8 @@ class WorkSequenceService(BaseModuleService):
         return True, ""
 
     def cross_module_effect(
-        self, entry_id: int, action: str, entry: dict[str, Any]
+        self, entry_id: int, action: str, entry: dict[str, Any],
+        payload: dict[str, Any] | None = None,
     ) -> list[dict]:
         effects = []
         if action == "完成工序":

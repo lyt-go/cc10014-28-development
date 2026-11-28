@@ -18,7 +18,15 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   metrics: string[]
+  /** 登记表单实际填写的字段；缺省时用 fields。 */
+  createFields?: string[]
+  /** 需要登记的表单；系统签发的单据设为 false。 */
+  creatable?: boolean
+  /** 动作需要的附加参数：动作名 -> 参数名列表。 */
+  actionParams?: Record<string, string[]>
 }
+
+export type ActionParamMap = Record<string, string>
 
 export type PageResult = {
   items: EntryRow[]
